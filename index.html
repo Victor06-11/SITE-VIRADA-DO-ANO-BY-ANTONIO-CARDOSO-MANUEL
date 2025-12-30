@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumo a 2026 🎆 - Contagem Regressiva BY ANTONIO C. MANUEM 949875583</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gradient: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #D1D5DB;
+            margin-bottom: 30px;
+        }
+        
+        /* Botão da aba personalizada */
+        .personalized-message-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .personalized-message-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.6);
+        }
+        
+        /* Aba de mensagens personalizadas */
+        .personalized-message-panel {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            background-color: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 999;
+            display: none;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .personalized-message-panel.active {
+            display: block;
+            transform: translateY(0);
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .panel-header h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+        
+        .close-panel {
+            background: none;
+            border: none;
+            color: #9CA3AF;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-panel:hover {
+            color: var(--accent);
+        }
+        
+        .name-input-container {
+            margin-bottom: 20px;
+        }
+        
+        .name-input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(55, 65, 81, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .name-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+        
+        .generate-message-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .generate-message-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+        
+        .personalized-message-display {
+            background-color: rgba(55, 65, 81, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 150px;
+            border-left: 4px solid var(--primary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        
+        .personalized-message-display p {
+            margin-bottom: 10px;
+        }
+        
+        .message-signature {
+            text-align: right;
+            color: var(--secondary);
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Contador */
+        .countdown-container {
+            background-color: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .countdown-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: var(--gradient);
+            border-radius: 15px;
+            padding: 25px 15px;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+        
+        .countdown-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Data Online */
+        .current-time {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        .current-time i {
+            color: var(--secondary);
+            margin-right: 8px;
+        }
+        
+        /* Conteúdo */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .personalized-message-panel {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 90px;
+            }
+            
+            .personalized-message-toggle {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+        
+        /* Mensagens */
+        .messages-container {
+            background-color: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.3rem;
+        }
+        
+        .messages {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .message-card {
+            background-color: rgba(55, 65, 81, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(55, 65, 81, 0.8);
+            border-left-color: var(--primary);
+        }
+        
+        .message-card.active {
+            background-color: rgba(139, 92, 246, 0.2);
+            border-left-color: var(--primary);
+        }
+        
+        .message-author {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-top: 10px;
+            text-align: right;
+            font-style: italic;
+        }
+        
+        /* Mídia */
+        .media-container {
+            background-color: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gif-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Animações */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .celebrate-message {
+            display: none;
+            background: var(--gradient);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 30px 0;
+            animation: pulse 1s infinite;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .countdown-item {
+                min-width: 90px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+            
+            .content {
+                padding: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-clock"></i>
+                <h1>Rumo a 2026 🎆</h1>
+            </div>
+            <p class="subtitle">A contagem regressiva para a virada do ano começa agora!</p>
+        </header>
+        
+        <div class="celebrate-message" id="celebrateMessage">
+            🎉 FELIZ 2026! 🎉<br>Que este novo ano traga muitas alegrias e conquistas!
+        </div>
+        
+        <main>
+            <div class="countdown-container">
+                <h2 class="countdown-title"><i class="fas fa-hourglass-half"></i> Contagem Regressiva para 2026</h2>
+                
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Dias</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+                
+                <div class="current-time">
+                    <i class="fas fa-globe-americas"></i>
+                    <span id="currentTime">Carregando data e hora online...</span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="messages-container">
+                    <h3 class="section-title"><i class="fas fa-quote-left"></i> Mensagens para 2026</h3>
+                    <div class="messages">
+                        <div class="message-card active" data-id="1">
+                            <p>"Que 2026 chegue com novas conquistas, sonhos realizados e muita alegria!"</p>
+                            <p class="message-author">— Antônio Cardoso Manoel</p>
+                        </div>
+                        <div class="message-card" data-id="2">
+                            <p>"O tempo passa, mas os sonhos permanecem. Feliz 2026!"</p>
+                            <p class="message-author">— Antônio Cardoso Manoel</p>
+                        </div>
+                        <div class="message-card" data-id="3">
+                            <p>"Cada segundo nos aproxima de um novo começo. Bem-vindo, 2026!"</p>
+                            <p class="message-author">— Antônio Cardoso Manoel</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="media-container">
+                    <h3 class="section-title"><i class="fas fa-images"></i> Celebração</h3>
+                    <div class="gif-container">
+                        <img id="gifImage" src="" alt="GIF de celebração">
+                    </div>
+                    <div class="image-container">
+                        <img id="unsplashImage" src="" alt="Imagem de celebração">
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Contagem Regressiva 2026 - Virada do Ano 🎉</p>
+            <p>Desenvolvido com ❤️ para celebrar a chegada de um novo ano</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fas fa-globe"></i> Publicar no GitHub Pages</a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Aba de Mensagens Personalizadas -->
+    <button class="personalized-message-toggle" id="togglePanel">
+        <i class="fas fa-comment-alt"></i>
+    </button>
+    
+    <div class="personalized-message-panel" id="messagePanel">
+        <div class="panel-header">
+            <h3><i class="fas fa-heart"></i> Mensagem Personalizada</h3>
+            <button class="close-panel" id="closePanel">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="name-input-container">
+            <input type="text" class="name-input" id="nameInput" placeholder="Digite um nome para personalizar...">
+        </div>
+        
+        <button class="generate-message-btn" id="generateMessage">
+            <i class="fas fa-magic"></i> Gerar Mensagem Personalizada
+        </button>
+        
+        <div class="personalized-message-display" id="messageDisplay">
+            <p>Digite um nome acima e clique em "Gerar Mensagem Personalizada" para ver uma mensagem especial para essa pessoa.</p>
+            <p class="message-signature">— Da internet, com carinho ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const currentTimeElement = document.getElementById('currentTime');
+        const celebrateMessage = document.getElementById('celebrateMessage');
+        const gifImage = document.getElementById('gifImage');
+        const unsplashImage = document.getElementById('unsplashImage');
+        const messageCards = document.querySelectorAll('.message-card');
+        
+        // Elementos da aba personalizada
+        const togglePanelBtn = document.getElementById('togglePanel');
+        const closePanelBtn = document.getElementById('closePanel');
+        const messagePanel = document.getElementById('messagePanel');
+        const nameInput = document.getElementById('nameInput');
+        const generateMessageBtn = document.getElementById('generateMessage');
+        const messageDisplay = document.getElementById('messageDisplay');
+        
+        // Data alvo: 01/01/2026 00:00 (horário de Angola/Luanda)
+        const targetDate = new Date('2026-01-01T00:00:00').getTime();
+        
+        // GIFs do GIPHY (IDs de GIFs públicos)
+        const gifIds = [
+            'l0MYt5jPR6QX5pnqM', // Celebração de ano novo
+            'xT1R9ZyjHxwbZXk7i8', // Fogos de artifício
+            '26tknCqiqJb2eLUso',  // Confete
+            '3o7abAHdYvZdBNnGZq', // Bola de discoteca
+            '5GoVLqeAOo6PK'       // Champanhe
+        ];
+        
+        // URLs das imagens do Unsplash Source
+        const unsplashUrls = [
+            'https://source.unsplash.com/random/800x600/?fireworks,night',
+            'https://source.unsplash.com/random/800x600/?celebration,party',
+            'https://source.unsplash.com/random/800x600/?newyear,countdown',
+            'https://source.unsplash.com/random/800x600/?champagne,celebration',
+            'https://source.unsplash.com/random/800x600/?city,night,lights'
+        ];
+        
+        // Sistema de mensagens personalizadas
+        const personalizedMessages = {
+            // Felicidade 
+            'FELICIDADE': `Minha querida Felicidade, você é a minha grita, te amo muito! Cada momento ao seu lado é uma bênção que agradeço todos os dias. Você ilumina minha vida de uma forma que ninguém mais consegue. Que em 2026 possamos compartilhar ainda mais risadas, conquistas e momentos únicos. Você é especial demais e merece todo o amor e felicidade do mundo. Te amo profundamente, do fundo do meu coração!`,
+            'BEBÊ': `Meu querido Bebê, você é a minha grita, te amo muito! Desde o primeiro momento que você entrou na minha vida, tudo ficou mais colorido e cheio de significado. Sua presença é um presente que valorizo mais do que palavras podem expressar. Que 2026 nos traga ainda mais cumplicidade, aventuras e crescimento juntos. Você é a pessoa mais especial e merece todo o carinho do universo. Te amo com toda a intensidade da minha alma!`,
+            
+            // Palmeira ou Mira (com muito respeito)
+            'PALMEIRA': `Prezada Palmeira, com todo respeito e admiração que tenho por você, quero expressar o quanto valorizo sua presença em minha vida. Sua força, sabedoria e dignidade são inspiradoras. Em 2026, desejo que alcance todas as suas metas e que continue sendo essa pessoa maravilhosa que tanto admiro. Tenho um profundo respeito por você e pela maneira como conduz sua vida. Que o novo ano traga tudo de melhor para sua jornada.`,
+            'MIRA': `Cara Mira, com o máximo de respeito e consideração, quero dizer o quanto admiro sua pessoa. Sua integridade e caráter são qualidades raras nos dias de hoje. Para 2026, desejo que todas as portas se abram para você e que cada sonho se torne realidade. Tenho um apreço imenso por quem você é e pela forma como trata as pessoas ao seu redor. Que este novo ciclo seja repleto de conquistas e realizações.`,
+            
+            // Gracinda ou Mamã (mensagem de filho para mãe)
+            'GRACINDA': `Minha querida mãe Gracinda, não existem palavras suficientes para expressar todo o amor que sinto por você. Você é o alicerce da minha vida, minha maior inspiração e meu porto seguro. Cada sacrifício que fez por mim, cada ensinamento, cada abraço - tudo isso formou quem eu sou hoje. Em 2026, desejo que você tenha saúde, paz e toda a felicidade que merece. Te amo mais do que qualquer coisa, mãe!`,
+            'MAMÃ': `Mamãe querida, você é a pessoa mais importante da minha vida. Seu amor incondicional me sustenta nos momentos difíceis e celebra comigo nas vitórias. Cada ruga no seu rosto conta uma história de dedicação à nossa família. Para 2026, peço a Deus que te proteja sempre e te encha de bênçãos. Você é minha heroína, meu exemplo e meu maior amor. Obrigado por tudo, te amo eternamente!`,
+            
+            // Márcia ou Caçula
+            'MÁRCIA': `Querida Márcia, preciso confessar uma coisa: você é muito chata às vezes! Mas sabe de uma coisa? É justamente isso que faz de você alguém tão especial para mim. No fundo do meu coração, você é a minha grita favorita! Suas "chatices" são parte do que torna nossa relação única e verdadeira. Em 2026, espero que continue sendo essa pessoa autêntica e que possamos compartilhar muitas histórias juntos. Gosto de você do jeito que é!`,
+            'CAÇULA': `Oi Caçula, vou ser sincero: você me tira do sério muitas vezes! Mas no fundo do meu coração, você é a minha grita favorita! Sua energia contagiante e personalidade forte são o que tornam nossa convivência tão especial. Para 2026, desejo que continue sendo essa pessoa incrível e única, e que possamos criar ainda mais memórias juntos. Mesmo quando você me irrita, sei que no fundo nos importamos muito um com o outro.`,
+            
+            // Magui ou Sobrinha
+            'MADEIRA': `Cara Madeira, eu lhe gosto muito, mas também fico muito chateado quando você fica descomodando. E eu digo que não gosto, mas a verdade é que gosto do fundo do coração. Nossa amizade tem dessas contradições, mas é justamente isso que a torna real e verdadeira. Em 2026, espero que possamos equilibrar melhor essas dinâmicas e que nossa amizade cresça ainda mais. No fundo, você é muito especial para mim.`,
+            'SOBREIA': `Sobreia, preciso ser honesto: eu gosto muito de você, mas às vezes fico realmente chateado com algumas atitudes. Quando digo que não gosto, é só no calor do momento, porque no fundo do coração você é muito importante para mim. Nossa relação tem altos e baixos, mas é genuína. Para 2026, desejo que possamos nos entender melhor e fortalecer ainda mais esse vínculo. Você vale a pena, mesmo com os desentendimentos.`,
+            
+            // Vitoria
+            'VITÓRIA': `Vitória, quero pedir desculpas por tudo que já fiz de mal. Sinceramente, eu sou um grande aconfuso e muitas vezes ajo sem pensar nas consequências. Reconheço meus erros e lamento profundamente qualquer dor que possa ter causado. Em 2026, espero ter a oportunidade de mostrar que posso ser melhor e que valorizo muito nossa relação. Desejo que tenha um ano maravilhoso, cheio de paz e realizações.`,
+            
+            // Julieta
+            'JULIETA': `Julieta, você é muito fixe e eu lhe acho muito correto! Sua forma de ser autêntica e verdadeira é admirável. Você tem uma energia positiva que contagia todos ao redor. Para 2026, desejo que continue sendo essa pessoa incrível e que todas as oportunidades apareçam no seu caminho. Tenho muito respeito pela pessoa que você é e admiro profundamente seus valores e atitudes. Que o novo ano traga tudo de melhor para você!`,
+            
+            // Querida Bebê ou Filipe
+            'QUERIDA BEBÊ': `Minha querida Bebê, você é alguém com quem eu com certeza tenho muitos planos. Visualizo nosso futuro cheio de conquistas, aventuras e momentos especiais. Sua presença na minha vida traz um significado especial e me inspira a ser melhor. Em 2026, espero que possamos dar os primeiros passos rumo a esses sonhos compartilhados. Você é uma pessoa única e especial, e estou animado com o que vamos construir juntos.`,
+            'FILIPE': `Filipe, você é alguém com quem eu com certeza tenho muitos planos. Vejo em você um parceiro para diversas jornadas e conquistas futuras. Sua amizade e parceria são valiosas para mim. Para 2026, desejo que possamos concretizar alguns desses projetos e continuar construindo uma relação sólida e significativa. Acredito no nosso potencial juntos e estou entusiasmado com as possibilidades que o futuro nos reserva.`,
+            
+            // Vânia
+            'VÂNIA': `Vânia, lhe desejo tudo de bom para a sua família e para você. Que 2026 traga saúde, prosperidade e muita alegria para todos vocês. Lembro com carinho dos momentos que compartilhamos lá no povo - foram experiências genuínas e significativas. Confesso que gostei muito de você durante aquela época, sua energia e forma de ser deixaram uma marca positiva. Que o novo ano renove esses laços e traga novas oportunidades de convivência.`,
+            
+            // Emiliana
+            'EMILIANA': `Emiliana, preciso dizer que você é muito bonita, e eu encanto o quimbo dela! Mas também é bastante chata, ela é mais chata do que ela, porque é muito bonita. Já não lembro se ela tá entendendo assim, mas quero que saiba que esta mensagem é feita com carinho. Sua beleza é inegável, e sua personalidade, bem... é única! Para 2026, desejo que continue sendo essa pessoa especial e que encontre muita felicidade em seu caminho.`,
+            
+            // Nelson
+            'NELSON': `Nelson, desejo tudo de bom para você em 2026! Que este novo ano traga saúde, prosperidade e realizações em todas as áreas da sua vida. Que cada dia seja uma oportunidade para crescer, aprender e ser feliz. Que os desafios se transformem em conquistas e que a alegria seja uma constante na sua jornada. Tenho muito respeito por você e torço genuinamente pelo seu sucesso e bem-estar. Um excelente ano novo!`,
+            
+            // Zita
+            'ZITA': `Zita, lhe desejo tudo de bom! Você é uma ótima sobrinha, uma ótima filha, e merece todo o carinho do mundo. Sua dedicação à família e sua bondade são qualidades admiráveis. Em 2026, espero que a vida te retribua com muita felicidade, saúde e realizações. Que cada dia do novo ano seja melhor que o anterior e que você continue sendo essa pessoa maravilhosa que é. Tenho muito orgulho de você e torço por seu sucesso.`,
+            
+            // Brancinha
+            'BRANCINHA': `Brancinha, você é uma ótima mãe e eu gosto muito de você! Sua dedicação à família e seu amor incondicional são inspiradores. E veste que coisa - sempre com tanto bom gosto e elegância! Para 2026, desejo que continue sendo essa pessoa maravilhosa e que receba em dobro todo o carinho que oferece. Que o novo ano traga muitas alegrias, saúde e momentos felizes para você e seus entes queridos. Você merece o mundo!`,
+            
+            // Ambrose
+            'AMBROSE': `Ambrose, desejo muito sucesso para você em 2026! Que este novo ano seja repleto de conquistas profissionais e pessoais. Que cada meta estabelecida seja alcançada e que novas oportunidades surjam no seu caminho. Tenho admiração pela sua determinação e competência, e acredito que grandes coisas estão por vir para você. Que a sorte esteja ao seu lado e que cada esforço seja recompensado. Um próspero ano novo!`,
+            
+            // Maconda
+            'MACONDA': `Maconda, quero ter bastante negócios com você! Acredito que nossa amizade pode trazer bons frutos, e nosso negócio também tem um potencial feminino incrível. Vejo em você uma parceira de negócios ideal - inteligente, determinada e com visão. Para 2026, desejo que possamos concretizar nossos projetos juntos e construir algo significativo. Que nossa colaboração seja produtiva e que ambos alcancemos o sucesso que almejamos.`,
+            
+            // Adilson ou Adi
+            'ADILSON': `Adilson, você é um ótimo amigo e eu desejo muito sucesso para a sua vida, tanto profissional como emocional. Tenho certeza de que será um ótimo enfermeiro e já é um excelente professor. Continue assim - dedicado, humano e competente. Em 2026, espero que todas as portas se abram para você e que cada sonho se torne realidade. Sua trajetória é inspiradora e tenho orgulho de te conhecer. Um ano novo repleto de conquistas!`,
+            'ADI': `Adi, você é um ótimo amigo e eu desejo muito sucesso para a sua vida, tanto profissional como emocional. Tenho certeza de que será um ótimo enfermeiro e já é um excelente professor. Continue assim - dedicado, humano e competente. Em 2026, espero que todas as portas se abram para você e que cada sonho se torne realidade. Sua trajetória é inspiradora e tenho orgulho de te conhecer. Um ano novo repleto de conquistas!`,
+            
+            // Cabila
+            'CABILAR': `Cabilar, você já foi um ótimo doutor, e é um ótimo doutor! Sua dedicação à medicina e ao cuidado com as pessoas é admirável. Eu desejo muito tudo de bom para a sua vida, porque você é um grande homem. Em 2026, espero que continue transformando vidas através do seu trabalho e que seja recompensado por todo o bem que faz. Sua integridade profissional e pessoal são exemplares. Que o novo ano traga ainda mais reconhecimento e satisfação.`,
+            
+            // Mauro oun Fela
+            'Mauro ou Fela': `VC heee humm, vc é louco e educado me trazem panico e diversão são gente louca mas boa, e olha n brimnca atoa tem gente que te ama.`,
+            
+            // Nino
+            'NINO': `Nino, eu desejo mais coisas de boas para você em 2026! Que o novo ano seja leve, alegre e cheio de momentos felizes. Que a paz esteja presente no seu dia a dia e que as preocupações fiquem para trás. Desejo que encontre equilíbrio, serenidade e muita diversão ao longo dos próximos meses. Que cada experiência seja positiva e que você possa desfrutar das coisas simples da vida. Um ano novo repleto de coisas boas, como você merece!`,
+            
+            // Serafim ou Edsera
+            'SERAFIM': `Serafim, você será um ótimo cantor e eu acredito no sucesso dele em cada dia da vida dele. Tenho fé no seu talento e na sua determinação. Estou aqui com você, torcendo e apoiando cada passo dessa jornada musical. Para 2026, desejo que as oportunidades apareçam, que os palcos se abram e que sua voz ecoe cada vez mais longe. Continue acreditando em si mesmo, porque seu potencial é enorme. O mundo precisa ouvir sua arte!`,
+            'SERA': `Sera, você será um ótimo cantor e eu acredito no sucesso dele em cada dia da vida dele. Tenho fé no seu talento e na sua determinação. Estou aqui com você, torcendo e apoiando cada passo dessa jornada musical. Para 2026, desejo que as oportunidades apareçam, que os palcos se abram e que sua voz ecoe cada vez mais longe. Continue acreditando em si mesmo, porque seu potencial é enorme. O mundo precisa ouvir sua arte!`,
+            
+            // Mensagem padrão para outros nomes
+            'DEFAULT': `Desejo apenas para ter um bom 2026! Que o novo ano traga saúde, paz e realizações. Que cada dia seja uma oportunidade para crescer, aprender e ser feliz. Que os desafios se transformem em conquistas e que a alegria seja uma constante. Independentemente do nome, o importante é que 2026 seja um ano de evolução e felicidade para todos. Um excelente ano novo, cheio de bênçãos e momentos especiais!`
+        };
+        
+        // Nomes que contêm as letras V, F, S
+        const vfsNames = /[VFS]/i;
+        
+        // Carregar GIF e imagem aleatórios
+        function loadRandomMedia() {
+            // Selecionar um GIF aleatório
+            const randomGifIndex = Math.floor(Math.random() * gifIds.length);
+            const gifUrl = `https://media.giphy.com/media/${gifIds[randomGifIndex]}/giphy.gif`;
+            gifImage.src = gifUrl;
+            
+            // Selecionar uma imagem do Unsplash aleatória
+            const randomImageIndex = Math.floor(Math.random() * unsplashUrls.length);
+            unsplashImage.src = unsplashUrls[randomImageIndex];
+        }
+        
+        // Obter data e hora online
+        async function fetchOnlineTime() {
+            try {
+                const response = await fetch('https://worldtimeapi.org/api/timezone/Africa/Luanda');
+                const data = await response.json();
+                return new Date(data.datetime);
+            } catch (error) {
+                console.error('Erro ao buscar hora online:', error);
+                // Fallback para a hora do dispositivo
+                return new Date();
+            }
+        }
+        
+        // Atualizar contagem regressiva
+        async function updateCountdown() {
+            const now = await fetchOnlineTime();
+            const timeRemaining = targetDate - now.getTime();
+            
+            // Atualizar elemento de hora atual
+            const formattedTime = now.toLocaleString('pt-BR', { 
+                timeZone: 'Africa/Luanda',
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit' 
+            });
+            
+            currentTimeElement.innerHTML = `<i class="fas fa-globe-americas"></i> Data e hora online (Luanda): ${formattedTime}`;
+            
+            // Se já passou da data alvo, mostrar mensagem de celebração
+            if (timeRemaining <= 0) {
+                celebrateMessage.style.display = 'block';
+                daysElement.textContent = '00';
+                hoursElement.textContent = '00';
+                minutesElement.textContent = '00';
+                secondsElement.textContent = '00';
+                return;
+            }
+            
+            // Calcular dias, horas, minutos e segundos restantes
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            // Atualizar elementos do contador
+            daysElement.textContent = days.toString().padStart(2, '0');
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+            
+            // Adicionar animação de pulso nos segundos
+            if (seconds % 2 === 0) {
+                secondsElement.classList.add('pulse');
+            } else {
+                secondsElement.classList.remove('pulse');
+            }
+        }
+        
+        // Gerar mensagem personalizada baseada no nome
+        function generatePersonalizedMessage(name) {
+            const normalizedName = name.trim().toUpperCase();
+            let message = '';
+            
+            // Verificar se é um nome com V, F, S
+            if (vfsNames.test(normalizedName)) {
+                message = `Para a equipe ${name}, são uma ótima equipe! Eu respeito muito o trabalho de vocês e desejo para vocês tudo de bom mesmo. Que em 2026 possam alcançar novos patamares profissionais e que o sucesso acompanhe cada projeto. A dedicação e competência de vocês são admiráveis, e tenho certeza que grandes conquistas estão por vir. Continuem com esse excelente trabalho em equipe!`;
+            }
+            // Verificar se o nome está na lista de mensagens personalizadas
+            else if (personalizedMessages[normalizedName]) {
+                message = personalizedMessages[normalizedName];
+            }
+            // Mensagem padrão para outros nomes
+            else {
+                message = personalizedMessages['DEFAULT'];
+            }
+            
+            return message;
+        }
+        
+        // Configurar seleção de mensagens
+        function setupMessageSelection() {
+            messageCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remover classe 'active' de todas as mensagens
+                    messageCards.forEach(c => c.classList.remove('active'));
+                    // Adicionar classe 'active' à mensagem clicada
+                    card.classList.add('active');
+                });
+            });
+        }
+        
+        // Configurar sistema de mensagens personalizadas
+        function setupPersonalizedMessages() {
+            // Alternar visibilidade do painel
+            togglePanelBtn.addEventListener('click', () => {
+                messagePanel.classList.toggle('active');
+            });
+            
+            // Fechar painel
+            closePanelBtn.addEventListener('click', () => {
+                messagePanel.classList.remove('active');
+            });
+            
+            // Gerar mensagem ao clicar no botão
+            generateMessageBtn.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                
+                if (name === '') {
+                    messageDisplay.innerHTML = `
+                        <p>Por favor, digite um nome para te montrar a mensagem escrita por ACM</p>
+                        <p class="message-signature">— Escrita por ACM, com carinho ❤️</p>
+                    `;
+                    return;
+                }
+                
+                const message = generatePersonalizedMessage(name);
+                messageDisplay.innerHTML = `
+                    <p><strong>Para ${name}:</strong></p>
+                    <p>${message}</p>
+                    <p class="message-signature">— Escrita por ACM, com carinho ❤️</p>
+                `;
+                
+                // Adicionar efeito visual
+                messageDisplay.style.animation = 'none';
+                setTimeout(() => {
+                    messageDisplay.style.animation = 'pulse 0.5s';
+                }, 10);
+            });
+            
+            // Gerar mensagem ao pressionar Enter
+            nameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    generateMessageBtn.click();
+                }
+            });
+            
+            // Fechar painel ao clicar fora
+            document.addEventListener('click', (e) => {
+                if (!messagePanel.contains(e.target) && !togglePanelBtn.contains(e.target) && messagePanel.classList.contains('active')) {
+                    messagePanel.classList.remove('active');
+                }
+            });
+        }
+        
+        // Trocar mídia periodicamente
+        function startMediaRotation() {
+            // Trocar GIF e imagem a cada 15 segundos
+            setInterval(loadRandomMedia, 15000);
+        }
+        
+        // Inicializar
+        function init() {
+            loadRandomMedia();
+            updateCountdown();
+            setupMessageSelection();
+            setupPersonalizedMessages();
+            startMediaRotation();
+            
+            // Atualizar contador a cada segundo
+            setInterval(updateCountdown, 1000);
+            
+            // Preencher com um nome de exemplo
+            nameInput.value = 'EScreve o teu nome';
+            generateMessageBtn.click();
+        }
+        
+        // Iniciar quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
